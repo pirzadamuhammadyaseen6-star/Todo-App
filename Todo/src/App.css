@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --accent: #00d4ff;
+  --accent2: #bf5af2;
+  --accent-glow: rgba(0, 212, 255, 0.2);
+  --accent2-glow: rgba(191, 90, 242, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --text: #f0f0f8;
+  --text-muted: rgba(240, 240, 248, 0.42);
+  --danger: #ff5f6d;
+  --success: #00e5b0;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif !important;
+  background: #080810 !important;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0, 212, 255, 0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 80%, rgba(191, 90, 242, 0.13) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: meshFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes meshFloat {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+  padding: 40px 20px;
+}
+
+/* ── Glass Card ─────────────────────── */
+.todo-container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 38px 34px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 48px 100px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(0, 212, 255, 0.05);
+  animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow: hidden;
+}
+
+.todo-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(0, 212, 255, 0.35), rgba(255, 255, 255, 0.2), transparent);
+}
+
+.todo-container::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(191, 90, 242, 0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Header ─────────────────────────── */
+.container-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.logo-badge {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  box-shadow: 0 0 22px var(--accent-glow), 0 0 44px var(--accent2-glow);
+}
+
+.todo-container h1 {
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  color: var(--text) !important;
+  letter-spacing: 3px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  text-shadow: 0 0 28px rgba(0, 212, 255, 0.28);
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.count-pill {
+  margin-left: auto;
+  background: rgba(0, 212, 255, 0.09);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  color: var(--accent);
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  margin-bottom: 22px;
+}
+
+/* ── Input Row ──────────────────────── */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.input-row input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius) !important;
+  padding: 13px 18px !important;
+  color: var(--text) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 14px !important;
+  outline: none !important;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.input-row input::placeholder {
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.input-row input:focus {
+  border-color: var(--accent) !important;
+  background: rgba(0, 212, 255, 0.04) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow) !important;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, var(--accent), #0098cc) !important;
+  color: #080810 !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  padding: 13px 22px !important;
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 2px !important;
+  cursor: pointer !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+.btn-add.update-mode {
+  background: linear-gradient(135deg, var(--success), #00b386) !important;
+  box-shadow: 0 4px 20px rgba(0, 229, 176, 0.28) !important;
+  color: #080810 !important;
+}
+
+/* ── Todo List ──────────────────────── */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 60px;
+}
+
+.empty-msg {
+  color: var(--text-muted) !important;
+  font-size: 13px;
+  text-align: center;
+  padding: 32px 0;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 12px 15px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+  animation: itemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-item:hover {
+  border-color: rgba(0, 212, 255, 0.22);
+  background: rgba(0, 212, 255, 0.03);
+  transform: translateX(4px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), -3px 0 0 var(--accent) inset;
+}
+
+.item-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.09);
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+  border: 1px solid rgba(0, 212, 255, 0.16);
+}
+
+.item-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  border-radius: 9px;
+  padding: 6px 13px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 1.5px;
+  flex-shrink: 0;
+}
+
+.btn-edit {
+  background: rgba(0, 212, 255, 0.09);
+  color: var(--accent);
+  border: 1px solid rgba(0, 212, 255, 0.18) !important;
+}
+
+.btn-edit:hover {
+  background: rgba(0, 212, 255, 0.18);
+  box-shadow: 0 0 14px var(--accent-glow);
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background: rgba(255, 95, 109, 0.13);
+  color: var(--danger);
+  border: 1px solid rgba(255, 95, 109, 0.2) !important;
+}
+
+.btn-delete:hover {
+  background: rgba(255, 95, 109, 0.22);
+  box-shadow: 0 0 14px rgba(255, 95, 109, 0.2);
+  transform: scale(1.05);
+}
+
+/* ── Footer ─────────────────────────── */
+.footer {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.footer span {
+  color: var(--accent);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
